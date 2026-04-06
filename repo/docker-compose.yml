@@ -4,17 +4,17 @@ services:
     container_name: eagle_db
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${MYSQL_DATABASE}
-      MYSQL_USER: ${MYSQL_USER}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_this_root_password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-eagle_exam}
+      MYSQL_USER: ${MYSQL_USER:-eagle}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_this_user_password}
     ports:
       - "3306:3306"
     volumes:
       - db_data:/var/lib/mysql
       - ./app/models/migrations:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MYSQL_USER}", "-p${MYSQL_PASSWORD}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MYSQL_USER:-eagle}", "-p${MYSQL_PASSWORD:-change_this_user_password}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -29,10 +29,12 @@ services:
         condition: service_healthy
       seed:
         condition: service_completed_successfully
-    env_file:
-      - .env
     environment:
-      DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_this_root_password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-eagle_exam}
+      MYSQL_USER: ${MYSQL_USER:-eagle}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_this_user_password}
+      DATABASE_URL: mysql://${MYSQL_USER:-eagle}:${MYSQL_PASSWORD:-change_this_user_password}@db:3306/${MYSQL_DATABASE:-eagle_exam}
       ROCKET_ADDRESS: 0.0.0.0
       ROCKET_PORT: 8000
     ports:
@@ -61,10 +63,12 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    env_file:
-      - .env
     environment:
-      DATABASE_URL: mysql://${MYSQL_USER}:${MYSQL_PASSWORD}@db:3306/${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_this_root_password}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-eagle_exam}
+      MYSQL_USER: ${MYSQL_USER:-eagle}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-change_this_user_password}
+      DATABASE_URL: mysql://${MYSQL_USER:-eagle}:${MYSQL_PASSWORD:-change_this_user_password}@db:3306/${MYSQL_DATABASE:-eagle_exam}
     command: ["/app/seed"]
     restart: "no"
 

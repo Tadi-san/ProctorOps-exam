@@ -1,15 +1,14 @@
 # Eagle Exam Ops Platform
 
 ## Startup
-1. Copy env template:
+1. Optional: copy the env template if you want to override the built-in defaults:
    - `cp .env.example .env` (or `Copy-Item .env.example .env` on PowerShell)
-2. Update secrets in `.env`.
-3. Start database + backend + frontend:
+2. Start database + backend + frontend:
    - `docker compose up --build`
-4. The `seed` service runs automatically during Docker startup and creates baseline users/sample data.
-5. API base URL:
+3. The `seed` service runs automatically during Docker startup and creates baseline users/sample data.
+4. API base URL:
    - `http://localhost:8000/api/v1`
-6. Frontend URL:
+5. Frontend URL:
    - `http://localhost:8080`
 
 ## Authentication Flow
