@@ -1,0 +1,2 @@
+ALTER TABLE attachments
+    ADD COLUMN IF NOT EXISTS file_blob LONGBLOB NULL;

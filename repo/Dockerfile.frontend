@@ -1,0 +1,11 @@
+FROM rust:latest
+
+WORKDIR /usr/src/eagle
+COPY . .
+
+RUN cargo install dioxus-cli --locked
+
+WORKDIR /usr/src/eagle/frontend
+EXPOSE 8080
+
+CMD ["dx", "serve", "--platform", "web", "--port", "8080", "--addr", "0.0.0.0"]
