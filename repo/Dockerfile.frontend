@@ -3,7 +3,7 @@ FROM rust:latest
 WORKDIR /usr/src/eagle
 COPY . .
 
-RUN cargo install dioxus-cli --locked
+RUN cargo install dioxus-cli --version 0.7.3 --locked
 
 WORKDIR /usr/src/eagle/frontend
 EXPOSE 8080
