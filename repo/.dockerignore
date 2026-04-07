@@ -1,6 +1,7 @@
 # Rust build artifacts
 target/
 **/target/
+Cargo.lock.bak
 
 # Git
 .git/
@@ -16,6 +17,7 @@ target/
 .idea/
 *.swp
 *.swo
+*.tmp
 
 # OS files
 .DS_Store
@@ -33,6 +35,10 @@ README.md
 # Frontend build artifacts
 frontend/dist/
 frontend/node_modules/
+frontend/.dx/
+frontend/.dioxus/
+frontend/.cache/
+frontend/.wasm-cache/
 
 # Backup files
 *.rs.bk
